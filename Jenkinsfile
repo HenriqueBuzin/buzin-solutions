@@ -41,7 +41,7 @@ pipeline {
                       environment="dev"
                       env_name="buzin-solutions-dev.env"
                     fi
-                    env_file="/srv/vps/projects/envs/buzin-solutions/${environment}/${env_name}"
+                    env_file="/srv/vps/envs/projects/buzin-solutions/${environment}/${env_name}"
                     test -f "$env_file"
                     ln -sfn "$env_file" .env
                     export COMPOSE_PROJECT_NAME="buzin-solutions${suffix}"
@@ -104,7 +104,7 @@ pipeline {
                           environment="dev"
                           env_name="${project}-dev.env"
                         fi
-                        env_file="/srv/vps/projects/envs/${project}/\${environment}/\${env_name}"
+                        env_file="/srv/vps/envs/projects/${project}/\${environment}/\${env_name}"
                         image_tag=\$(git rev-parse --short=12 HEAD)
 
                         test -f "\${env_file}"
